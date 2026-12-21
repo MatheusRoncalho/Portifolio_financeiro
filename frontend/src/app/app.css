@@ -1,0 +1,18 @@
+.topo {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 24px;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.marca { color: var(--cor-primaria-escura); font-size: 20px; font-weight: 700; text-decoration: none; }
+nav { display: flex; justify-content: center; gap: 4px; }
+nav a { color: var(--cor-texto); text-decoration: none; padding: 10px 12px; border-radius: var(--raio); white-space: nowrap; }
+nav a.ativa { background: var(--info-fundo); color: var(--info-texto); font-weight: 500; }
+.usuario { display: flex; align-items: center; gap: 12px; }
+.usuario button { border: 1px solid var(--cor-borda); border-radius: var(--raio); background: var(--cor-superficie); padding: 8px 12px; }
+.conteudo { max-width: 1280px; margin: 0 auto; padding: 24px 16px; }
+@media (max-width: 1023px) { .topo { grid-template-columns: auto auto; } nav { grid-column: 1 / -1; overflow-x: auto; justify-content: flex-start; } }
