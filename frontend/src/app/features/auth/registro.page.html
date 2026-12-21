@@ -1,0 +1,14 @@
+<section class="cartao">
+  <h1>Registro</h1>
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" formControlName="nome" autocomplete="name">
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" formControlName="senha" autocomplete="new-password">
+    @if (erro()) { <p class="erro" role="alert">{{ erro() }}</p> }
+    <button type="submit" [disabled]="enviando()">Registrar</button>
+  </form>
+  <a routerLink="/login">Já tenho conta</a>
+</section>

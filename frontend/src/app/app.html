@@ -1,0 +1,22 @@
+@if (autenticado()) {
+  <header class="topo">
+    <a class="marca" routerLink="/dashboard">Carteira Web</a>
+    <nav aria-label="Módulos">
+      <a routerLink="/dashboard" routerLinkActive="ativa">Dashboard Anual</a>
+      <a routerLink="/orcamento" routerLinkActive="ativa">Orçamento Mensal</a>
+      <a routerLink="/lancamentos" routerLinkActive="ativa">Lançamentos</a>
+      <a routerLink="/carteiras" routerLinkActive="ativa">Carteiras e Cartões</a>
+      <a routerLink="/configuracoes" routerLinkActive="ativa">Configurações</a>
+    </nav>
+    <div class="usuario">
+      <span>{{ usuario()?.nome }}</span>
+      <button type="button" (click)="sair()">Sair</button>
+    </div>
+  </header>
+}
+
+<main [class.conteudo]="autenticado()">
+  <router-outlet />
+</main>
+
+<app-toast-host />
